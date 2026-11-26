@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Sonic Verify is a student-built prototype exploring AI-assisted voice authenticity analysis and phone-number reputation signals.">
+  <title>Sonic Verify | Voice Trust, Reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#08111f;--surface:#101d30;--surface2:#14243a;--line:rgba(169,198,224,.14);--text:#edf6ff;--muted:#9aadc2;--cyan:#69e2dc;--blue:#78aaff;--mint:#a5f0dc;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.5px}.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#5d9cff,#52d8c8);color:#071321;font-size:21px;font-weight:700;box-shadow:0 8px 30px #55b8d833}.brand small{display:block;font:600 9px "DM Sans";letter-spacing:1.8px;color:var(--muted);margin-top:-2px}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--mint)}.nav-cta{padding:10px 16px;border:1px solid #6ce0d766;border-radius:8px;color:var(--mint);font-size:12px;font-weight:700}
+    .hero{position:relative;padding:104px 0 88px;overflow:hidden}.hero:before{content:"";position:absolute;width:620px;height:620px;right:-140px;top:-250px;background:radial-gradient(circle,#2b8d9a2b 0,transparent 68%);pointer-events:none}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:2.1px;font-weight:700;text-transform:uppercase}.hero h1{font:600 clamp(42px,7vw,76px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-3.5px;max-width:790px;margin:22px 0}.hero h1 span{background:linear-gradient(100deg,#a7f0df,#80b9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:650px;color:#b0c1d4;font-size:17px;line-height:1.8}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border-radius:9px;font-size:13px;font-weight:700;transition:.2s}.btn-primary{background:linear-gradient(110deg,#7cb5ff,#65ded3);color:#071321;box-shadow:0 10px 35px #5ccbc52b}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn-secondary{border:1px solid var(--line);color:var(--text)}.btn-secondary:hover{border-color:#72d9d0}
+    .hero-note{margin-top:25px;color:#8298b0;font-size:12px}.hero-note b{color:#d7e8f5}.signal{position:absolute;right:5%;top:125px;width:270px;height:270px;border:1px solid #69e2dc30;border-radius:50%;display:grid;place-items:center;opacity:.85}.signal:before,.signal:after{content:"";position:absolute;border:1px solid #69e2dc24;border-radius:50%}.signal:before{inset:28px}.signal:after{inset:58px}.signal-core{width:82px;height:82px;border-radius:24px;background:linear-gradient(145deg,#1c5364,#17334d);display:grid;place-items:center;color:var(--mint);font-size:32px;box-shadow:0 0 55px #5cd9d833}.pulse{position:absolute;width:9px;height:9px;background:var(--mint);border-radius:50%;box-shadow:0 0 18px var(--mint)}.p1{top:28px;left:80px}.p2{right:24px;bottom:75px}.p3{left:30px;bottom:86px}
+    .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0c1828}.strip-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:23px 0}.strip-item{display:flex;gap:12px;align-items:center;color:#c2d2e1;font-size:13px}.strip-item strong{display:block;color:var(--text);font-size:14px}.strip-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;color:var(--mint);font-size:17px}
+    section.content{padding:88px 0}.section-head{max-width:670px;margin-bottom:34px}.section-head h2{font:600 clamp(30px,4vw,43px)/1.15 "Space Grotesk";letter-spacing:-1.6px;margin:12px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:15px;padding:25px;min-height:210px}.card-icon{width:43px;height:43px;border-radius:12px;background:#65dccc17;border:1px solid #65dccc2b;display:grid;place-items:center;color:var(--mint);font-size:20px;margin-bottom:22px}.card h3{font:600 18px "Space Grotesk";margin:0 0 9px}.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.75}
+    .workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}.step{padding:22px 18px;border:1px solid var(--line);border-radius:13px;background:#0d1929;position:relative}.step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--mint);font:600 12px "Space Grotesk";margin-bottom:20px}.step h3{font:600 15px "Space Grotesk";margin:0 0 7px}.step p{color:var(--muted);font-size:12px;margin:0}
+    .architecture{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:13px;margin-top:26px}.arch-box{padding:19px 13px;border:1px solid #6ce0d744;border-radius:12px;text-align:center;background:#10243a}.arch-box strong{display:block;font:600 14px "Space Grotesk"}.arch-box span{font-size:11px;color:var(--muted)}.arrow{color:var(--mint);font-size:21px}
+    .notice{margin-top:25px;border:1px solid #e6c17d3b;background:#d9a94b0c;border-radius:12px;padding:18px 20px;color:#d9c8a8;font-size:12px}.notice strong{color:#f1dfbd}
+    .status-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:32px;border-radius:18px;background:linear-gradient(120deg,#132c40,#14233a 70%,#153b3a);border:1px solid #6ce0d733}.status-panel h2{font:600 28px "Space Grotesk";margin:8px 0 12px}.status-panel p{color:#b3c5d5;font-size:13px;margin:0}.status-list{display:grid;gap:10px}.status-line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff17;font-size:12px}.status-line span{color:#9fb2c5}.status-line b{color:#d9f5e9;font-size:11px}
+    .footer{border-top:1px solid var(--line);padding:28px 0 38px;color:#8195aa;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer a{color:var(--mint)}
+    @media(max-width:850px){.signal{right:-100px;opacity:.28}.hero{padding:80px 0}.hero h1{max-width:700px}.grid{grid-template-columns:1fr 1fr}.workflow{grid-template-columns:1fr 1fr}.status-panel{grid-template-columns:1fr}}
+    @media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:70px}.navlinks{display:none}.hero{padding:70px 0 62px}.hero h1{font-size:46px;letter-spacing:-2px}.hero-copy{font-size:15px}.signal{display:none}.strip-inner{grid-template-columns:1fr;gap:14px}.strip-item{font-size:12px}.content{padding:65px 0!important}.grid,.workflow{grid-template-columns:1fr}.card{min-height:0}.architecture{grid-template-columns:1fr;gap:7px}.arrow{transform:rotate(90deg);text-align:center}.status-panel{padding:23px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:7px}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="Sonic Verify home"><span class="mark">S</span><span>SONIC VERIFY<small>VOICE TRUST PROJECT</small></span></a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#how-it-works">How it works</a><a href="#prototype">Prototype</a></nav>
+    <a class="nav-cta" href="https://github.com/wdsamruddhik/sonic-verify" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div class="signal" aria-hidden="true"><i class="pulse p1"></i><i class="pulse p2"></i><i class="pulse p3"></i><div class="signal-core">♫</div></div>
+      <p class="eyebrow">AI-assisted voice security · Student project prototype</p>
+      <h1>When a voice sounds familiar, <span>verify the signal.</span></h1>
+      <p class="hero-copy">Sonic Verify explores how AI-based audio analysis and contextual risk indicators can help people think more carefully about suspicious voice interactions and possible impersonation attempts.</p>
+      <div class="actions"><a class="btn btn-primary" href="#overview">Explore the project ↓</a><a class="btn btn-secondary" href="https://github.com/wdsamruddhik/sonic-verify" target="_blank" rel="noreferrer">Explore source code ↗</a></div>
+      <p class="hero-note"><b>Built as a prototype for SIH 2026 · Problem Statement 26104</b><br>Currently under development. This page is a project showcase, not a live public detection service.</p>
+    </section>
+
+    <div class="strip"><div class="wrap strip-inner">
+      <div class="strip-item"><span class="strip-icon">◉</span><span><strong>Audio analysis</strong> AASIST-based voice classification</span></div>
+      <div class="strip-item"><span class="strip-icon">◎</span><span><strong>Number intelligence</strong> Community report lookup</span></div>
+      <div class="strip-item"><span class="strip-icon">⌁</span><span><strong>Risk context</strong> Additional interaction signals</span></div>
+    </div></div>
+
+    <section class="wrap content" id="overview">
+      <div class="section-head"><p class="eyebrow">01 / THE IDEA</p><h2>Voice trust needs more than a familiar sound.</h2><p>Voice-cloning technology makes it important to pause and verify unexpected requests. Sonic Verify is a student-built prototype exploring a practical workflow that brings together audio-model output, contextual signals and community-submitted number reports.</p></div>
+      <div class="grid">
+        <article class="card"><div class="card-icon">♫</div><h3>Voice authenticity analysis</h3><p>Accepts an audio recording and runs it through an AASIST-based model to estimate spoof and bona fide probabilities.</p></article>
+        <article class="card"><div class="card-icon">◎</div><h3>Phone-number reports</h3><p>Looks up community-submitted reports for an Indian mobile number and summarizes the available report history.</p></article>
+        <article class="card"><div class="card-icon">⌁</div><h3>Context-aware assessment</h3><p>Considers selected context, such as a financial request or a sensitive identity claim, when producing an indicative risk assessment.</p></article>
+      </div>
+    </section>
+
+    <section class="content" id="how-it-works" style="background:#0b1727;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">02 / THE WORKFLOW</p><h2>From audio input to an informed next step.</h2><p>The current prototype is designed around uploaded recordings rather than live-call monitoring.</p></div>
+        <div class="workflow">
+          <article class="step"><h3>Upload audio</h3><p>Provide a supported recording for analysis.</p></article>
+          <article class="step"><h3>Process the signal</h3><p>Audio is converted to mono 16 kHz and evaluated in chunks by the model.</p></article>
+          <article class="step"><h3>Review indicators</h3><p>See model estimates alongside the available contextual risk signals.</p></article>
+          <article class="step"><h3>Verify independently</h3><p>Use a trusted, separate contact channel before acting on an unusual request.</p></article>
+        </div>
+        <div class="architecture" aria-label="System architecture">
+          <div class="arch-box"><strong>Web interface</strong><span>HTML · CSS · JavaScript</span></div><div class="arrow">→</div>
+          <div class="arch-box"><strong>FastAPI backend</strong><span>Validation · API · orchestration</span></div><div class="arrow">→</div>
+          <div class="arch-box"><strong>Analysis services</strong><span>AASIST · SQLite · risk logic</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap content" id="prototype">
+      <div class="section-head"><p class="eyebrow">03 / CURRENT BUILD</p><h2>A working foundation, with room to grow.</h2><p>The repository contains the backend, model integration, a browser-based interface, database services and API tests. The project is still being developed and evaluated.</p></div>
+      <div class="status-panel">
+        <div><p class="eyebrow">PROTOTYPE STATUS</p><h2>Built to be explored. Still being improved.</h2><p>The current code supports audio-file analysis, number-report lookup and submission, and analysis history through a local backend setup. A public hosted analysis endpoint is not provided here yet.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/wdsamruddhik/sonic-verify" target="_blank" rel="noreferrer">Open the GitHub repository ↗</a></div></div>
+        <div class="status-list">
+          <div class="status-line"><span>Backend</span><b>FastAPI</b></div>
+          <div class="status-line"><span>Voice model</span><b>AASIST integration</b></div>
+          <div class="status-line"><span>Data layer</span><b>SQLite</b></div>
+          <div class="status-line"><span>Interface</span><b>HTML · CSS · JavaScript</b></div>
+          <div class="status-line"><span>Evaluation</span><b>Ongoing</b></div>
+        </div>
+      </div>
+      <div class="notice"><strong>Important limitation:</strong> Model probabilities and risk levels are estimates, not proof that a voice is cloned or that a caller is fraudulent. The prototype has not been independently validated for real-world accuracy. It does not monitor live calls. Always verify unexpected requests through a trusted channel.</div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><span>© 2026 Sonic Verify · Student project prototype</span><span>Designed to encourage verification, not replace judgement · <a href="https://github.com/wdsamruddhik/sonic-verify" target="_blank" rel="noreferrer">GitHub repository ↗</a></span></div></footer>
+</body>
+</html>
