@@ -1,0 +1,6 @@
+torch 
+librosa 
+uvicorn 
+fastapi 
+soundfile 
+numpy

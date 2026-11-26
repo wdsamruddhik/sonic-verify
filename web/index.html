@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicVerify | Voice Trust Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h2>SonicVerify</h2>
+                    <span>VOICE TRUST INTELLIGENCE</span>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav>
+                <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+                <button class="nav-item" data-page="analysis">◉ <span>Voice Analysis</span></button>
+                <button class="nav-item" data-page="numbers">◎ <span>Number Intelligence</span></button>
+                <button class="nav-item" data-page="history">◷ <span>Analysis History</span></button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>System Online</strong>
+                        <small>Backend connection active</small>
+                    </div>
+                </div>
+                <p>SONICVERIFY © 2026</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">VOICE SECURITY PLATFORM</p>
+                    <h1 id="page-title">Dashboard Overview</h1>
+                </div>
+                <div class="top-right">
+                    <span class="live-indicator">● LIVE SYSTEM</span>
+                    <div class="avatar">SV</div>
+                </div>
+            </header>
+
+            <section id="dashboard" class="page active">
+                <div class="welcome">
+                    <div>
+                        <p class="eyebrow">SECURITY OVERVIEW</p>
+                        <h2>Welcome to SonicVerify.</h2>
+                        <p>Monitor voice authenticity and identify potential impersonation risks.</p>
+                    </div>
+                    <button class="primary-btn" data-go="analysis">+ New Analysis</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Analyses</span>
+                        <h2 id="total-analyses">—</h2>
+                        <small>Recorded voice assessments</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>High Risk Cases</span>
+                        <h2 id="high-risk">—</h2>
+                        <small>Analyses marked HIGH</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Reported Numbers</span>
+                        <h2 id="reported-numbers">—</h2>
+                        <small>Community report records</small>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Choose an operation to get started.</p>
+                            </div>
+                        </div>
+                        <div class="action-list">
+                            <button class="action-card" data-go="analysis">
+                                <span class="action-icon blue">♫</span>
+                                <span><strong>Analyze a Voice</strong><small>Upload an audio recording</small></span>
+                                <b>→</b>
+                            </button>
+                            <button class="action-card" data-go="numbers">
+                                <span class="action-icon teal">◎</span>
+                                <span><strong>Check a Phone Number</strong><small>Review community reports</small></span>
+                                <b>→</b>
+                            </button>
+                            <button class="action-card" data-go="history">
+                                <span class="action-icon purple">◷</span>
+                                <span><strong>View Analysis History</strong><small>Review previous assessments</small></span>
+                                <b>→</b>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Platform Status</h3>
+                                <p>Backend service availability</p>
+                            </div>
+                        </div>
+                        <div class="status-row">
+                            <span>FastAPI Backend</span>
+                            <strong id="backend-status">Checking...</strong>
+                        </div>
+                        <div class="status-row">
+                            <span>Voice Model</span>
+                            <strong id="model-status">Checking...</strong>
+                        </div>
+                        <button class="secondary-btn" id="refresh-status">Refresh Status</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Analyses</h3>
+                            <p>Your latest voice assessments</p>
+                        </div>
+                        <button class="text-btn" data-go="history">View All →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Phone Number</th><th>Risk Score</th><th>Risk Level</th><th>Date</th></tr>
+                            </thead>
+                            <tbody id="recent-table">
+                                <tr><td colspan="5">Loading analyses...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analysis" class="page">
+                <div class="section-intro">
+                    <h2>Voice Analysis</h2>
+                    <p>Upload an audio recording to assess its voice authenticity.</p>
+                </div>
+                <div class="panel upload-panel">
+                    <div class="upload-area" id="drop-area">
+                        <div class="upload-symbol">♫</div>
+                        <h3>Upload Audio Recording</h3>
+                        <p>Drag and drop your audio file here, or browse your device.</p>
+                        <input type="file" id="audio-file" accept=".wav,.mp3,.flac,.ogg,.m4a,audio/*" hidden>
+                        <button class="primary-btn" id="browse-btn">Choose Audio File</button>
+                        <p class="file-info" id="file-name">Supported audio formats: WAV, MP3, FLAC, OGG, M4A</p>
+                    </div>
+                    <div class="form-row">
+                        <label>Financial request involved?</label>
+                        <select id="financial-request">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label>Identity claim involved?</label>
+                        <select id="identity-claim">
+                            <option value="unknown">Unknown</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                    <button class="primary-btn full-btn" id="analyze-btn">Analyze Recording</button>
+                    <p class="notice" id="analysis-message">Analysis results are indicative and not proof of voice cloning.</p>
+                </div>
+                <div id="analysis-result" class="panel hidden"></div>
+            </section>
+
+            <section id="numbers" class="page">
+                <div class="section-intro">
+                    <h2>Number Intelligence</h2>
+                    <p>Check community reports and submit suspicious-number reports.</p>
+                </div>
+                <div class="content-grid">
+                    <div class="panel">
+                        <h3>Lookup a Number</h3>
+                        <p>Check existing community reports.</p>
+                        <form id="lookup-form">
+                            <label>Indian mobile number</label>
+                            <input id="lookup-phone" placeholder="9876543210" required>
+                            <button class="primary-btn full-btn">Search Number</button>
+                        </form>
+                        <div id="lookup-result"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Submit a Report</h3>
+                        <p>Contribute a community safety report.</p>
+                        <form id="report-form">
+                            <label>Phone number</label>
+                            <input id="report-phone" placeholder="9876543210" required>
+                            <label>Report category</label>
+                            <select id="report-category">
+                                <option>voice impersonation</option>
+                                <option>financial scam</option>
+                                <option>OTP fraud</option>
+                                <option>government impersonation</option>
+                                <option>bank impersonation</option>
+                                <option>other</option>
+                            </select>
+                            <label>Description</label>
+                            <textarea id="report-description" maxlength="1000" placeholder="Describe the suspicious interaction..."></textarea>
+                            <button class="primary-btn full-btn">Submit Report</button>
+                        </form>
+                        <div id="report-result"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="history" class="page">
+                <div class="section-intro">
+                    <h2>Analysis History</h2>
+                    <p>Review previously processed audio recordings.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>All Recent Assessments</h3>
+                        <button class="secondary-btn" id="refresh-history">Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Phone Number</th><th>Synthetic Probability</th><th>Risk Score</th><th>Risk Level</th><th>Date</th></tr>
+                            </thead>
+                            <tbody id="history-table">
+                                <tr><td colspan="6">Loading history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                SonicVerify · Voice Trust Intelligence · AI-assisted risk assessment
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
